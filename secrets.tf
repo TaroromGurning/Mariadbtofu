@@ -3,6 +3,6 @@ resource "kubernetes_secret" "mariadb_secret" {
     name = "mariadb-secret"
   }
   data = {
-    mariadb-password = base64encode("siskamariadb")
+    mariadb-password = "siskamariadb"
   }
 }

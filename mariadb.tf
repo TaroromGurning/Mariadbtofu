@@ -41,6 +41,17 @@ resource "kubernetes_deployment" "mariadb" {
             }
           }
 
+          # --- tambahan penting ---
+          env {
+            name  = "MARIADB_AUTO_UPGRADE"
+            value = "1"
+          }
+
+          env {
+            name  = "MARIADB_DISABLE_UPGRADE_BACKUP"
+            value = "1"
+          }
+          # --- akhir tambahan ---
 
           volume_mount {
             name       = "mariadb-storage"
@@ -58,6 +69,7 @@ resource "kubernetes_deployment" "mariadb" {
     }
   }
 }
+
 resource "kubernetes_service" "mariadb" {
   metadata {
     name = "mariadb-service"
@@ -77,4 +89,3 @@ resource "kubernetes_service" "mariadb" {
     }
   }
 }
-
